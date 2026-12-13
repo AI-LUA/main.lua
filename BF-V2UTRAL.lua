@@ -26,8 +26,8 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-F
 
 local lib = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
 local v5 = lib:CreateWindow({
-	Title = "CHAT-GPT",
-	SubTitle = "by OPEN-AI",
+	Title = "MQUAN CHEP store",
+	SubTitle = "by quan",
 	TabWidth = 160,
 	Size = UDim2.fromOffset(580, 460),
 	Acrylic = true,
