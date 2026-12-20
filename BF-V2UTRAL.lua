@@ -57,7 +57,7 @@ local t1 = {
 	}),
 	HOPTBOSS = v5:AddTab({
 		Title = "HOP BOSS",
-		Icon = "ghost"
+		Icon = "skull"
 	}),
 	SeaEvent = v5:AddTab({
 		Title = "Sea Event",
@@ -91,10 +91,14 @@ local t1 = {
 		Title = "Shopping",
 		Icon = "shopping-cart"
 	}),
-	Misc = v5:AddTab({
-		Title = "Miscellaneous",
-		Icon = "more-horizontal"
-	})
+    Misc = v5:AddTab({
+        Title = "Miscellaneous",
+        Icon = "more-horizontal"
+    }),
+    Hop = v5:AddTab({
+        Title = "Hop",
+        Icon = "refresh-cw"
+    })
 }
 
 v5:SelectTab(1)
@@ -1928,17 +1932,25 @@ SanguineArt = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_SanguineArt", {
 GRP_HOP_BOSS = t1.HOPBOSS:AddSection("HOP BOSS")
 
 do
-	GRP_HOP_BOSS:AddButton({
-		Title = "Copy DAYKITS HOPBOSS",
-		Callback = function()
-			setclipboard("loadstring(game:HttpGet(\"https://raw.githubusercontent.com/daykits/TEST-ALL/refs/heads/main/sua-file-loi.lua\"))()")
-			game:GetService("StarterGui"):SetCore("SendNotification", {
-				Title = "HOP BOSS",
-				Text = "DÃ COPY THÀNH CÔNG DÁN VÀO EXECUTOR ĐỂ CHẠY!",
-				Duration = 5
-			})
-		end
-	})
+GRP_HOP_BOSS = t1.HOPBOSS:AddSection("HOP BOSS")
+
+do
+    GRP_HOP_BOSS:AddButton({
+        Title = "Copy DAYKITS HOPBOSS",
+        Callback = function()
+            local ok, err = pcall(function()
+                setclipboard("loadstring(game:HttpGet(\"https://raw.githubusercontent.com/daykits/TEST-ALL/refs/heads/main/sua-file-loi.lua\"))()")
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "HOP BOSS",
+                    Text = "ĐÃ COPY THÀNH CÔNG! DÁN VÀO EXECUTOR ĐỂ CHẠY!",
+                    Duration = 5
+                })
+            end)
+            if not ok then
+                warn("HOP BOSS lỗi: " .. tostring(err))
+            end
+        end
+    })
 end
 
 GRP_SeaEvent_Sea_Event_Setting_Sail = t1.SeaEvent:AddSection("Sea Event Setting")
@@ -3458,6 +3470,45 @@ StartR = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Start_Raid", {
 		_G.Auto_StartRaid = p224
 	end
 })
+
+-- ========== TAB HOP ==========
+GRP_Hop = t1.Hop:AddSection("Hop Server")
+
+GRP_Hop:AddButton({
+	Title = "Open Hop Menu",
+	Callback = function()
+		local ok, err = pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/daykits/TEST-ALL/refs/heads/main/sua-file-loi.lua"))()
+		end)
+		if not ok then
+			warn("Không thể mở Hop UI: " .. tostring(err))
+		end
+	end
+})
+
+GRP_Hop:AddButton({
+	Title = "Hop Server (Random)",
+	Callback = function()
+		local TeleportService = game:GetService("TeleportService")
+		local LocalPlayer = game:GetService("Players").LocalPlayer
+		local ok, err = pcall(function()
+			TeleportService:Teleport(game.PlaceId, LocalPlayer)
+		end)
+		if not ok then
+			warn("Hop thất bại: " .. tostring(err))
+		end
+	end
+})
+
+GRP_Hop:AddToggle("Auto_Hop_On_Admin", {
+	Title = "Auto Hop khi gặp Admin",
+	Default = false,
+	Callback = function(state)
+		getgenv().HopOnAdmin = state
+	end
+})
+-- ========== HẾT TAB HOP ==========
+
 Raiding = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Raid_+_Next_Island", {
 	Title = "Auto Raid + Next Island",
 	Default = false,
