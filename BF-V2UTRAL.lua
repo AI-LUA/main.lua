@@ -55,8 +55,8 @@ local t1 = {
 		Title = "Quest And Item",
 		Icon = "scroll"
 	}),
-	Halloween = v5:AddTab({
-		Title = "Halloween Event",
+	HOPTBOSS = v5:AddTab({
+		Title = "HOP BOSS",
 		Icon = "ghost"
 	}),
 	SeaEvent = v5:AddTab({
@@ -1925,16 +1925,16 @@ SanguineArt = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_SanguineArt", {
 		_G.Snaguine = p133
 	end
 })
-GRP_Halloween_Event = t1.Halloween:AddSection("Halloween Event")
+GRP_HOP_BOSS = t1.HOPBOSS:AddSection("HOP BOSS")
 
 do
-	GRP_Halloween_Event:AddButton({
-		Title = "Copy Arvyn Hub - Halloween",
+	GRP_HOP_BOSS:AddButton({
+		Title = "Copy DAYKITS HOPBOSS",
 		Callback = function()
-			setclipboard("loadstring(game:HttpGet(\"https://api.luasentry.com/api/scripts/loader/e664cbd4c071c95381797367d7444a7b.lua\"))()")
+			setclipboard("loadstring(game:HttpGet(\"https://raw.githubusercontent.com/daykits/TEST-ALL/refs/heads/main/sua-file-loi.lua\"))()")
 			game:GetService("StarterGui"):SetCore("SendNotification", {
-				Title = "Halloween Event",
-				Text = "Arvyn Hub copied successfully!",
+				Title = "HOP BOSS",
+				Text = "DÃ COPY THÀNH CÔNG DÁN VÀO EXECUTOR ĐỂ CHẠY!",
 				Duration = 5
 			})
 		end
